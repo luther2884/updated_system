@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/*font type: ibm plex mono*/
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* { /*This applys to all*/
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-size: 17px; /*base font size for rem unit*/
+    position: relative;
+}
+
+/* Harmond Font Family */
+@font-face {
+  font-family: 'Harmond';
+  src: url('Assets/Fonts/ExtBdItaExp.otf') format('opentype');
+  font-weight: 800;
+  font-style: italic;
+}
+
+/* Modernist Font Family */
+@font-face {
+  font-family: 'Modernist';
+  src: url('Assets/Fonts/Sk-Modernist-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Morganite Font Family */
+
+ /* For Headings. EX. h1, h2, h2, h4, h5 */ /*Call to action*/
+@font-face {
+  font-family: 'Morganite';
+  src: url('Assets/Fonts/Morganite-ExtraBold.ttf') format('truetype');
+  font-weight: 800; /* extra bold */
+  font-style: normal;
+}
+
+
+/*For emphasis*/
+@font-face {
+  font-family: 'Morganite';
+  src: url('Assets/Fonts/Morganite-BookItalic.ttf') format('truetype');
+  font-weight: 400; /* Regular or Book weight */
+  font-style: italic;
+}
+
+ /* For Headings. EX. h1, h2, h2, h4, h5 */
+@font-face {
+  font-family: 'Morganite';
+  src: url('Assets/Fonts/Morganite-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+ /* For Body Text and ParaGraphs. EX. p*/
+@font-face {
+  font-family: 'Morganite';
+  src: url('Assets/Fonts/Morganite-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+/* For Body Text and ParaGraphs. EX. p*/ /*For things like image captions, footnotes, or subheadings, a thinner weight can create a subtle, elegant look that doesn't compete with the main content.*/
+@font-face {
+  font-family: 'Morganite';
+  src: url('Assets/Fonts/Morganite-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+:root {
+  /*Font Family*/
+  --Harmond-font: 'Harmond', sans-serif;
+  --modernist: 'Modernist', sans-serif;
+  --morganite-font-family: 'Morganite', sans-serif;
+
+  /*Colors for Homepage*/
+  --electric-lime: #ccff33;
+  --electric-lime-hovered: #a7d12a;
+  --gold: #ffd500;
+  --gold-hovered: #d0ae06;
+  --hp-text-or-bg-color: #001233;
+  --hp-bg-text-color: #fefcfb;
+  --hp-accent: #0466c8;
+  --hp-accent-hovered: #044d95;
+
+  /*Dashboard consistend color*/
+  --db-header-color: #190151;
+  --db-sidebar-color: #ef233c;
+  --db-sidebar-color-hovered: #cc2135;
+  --db-main-content-bg: #edf2f4;
+  --db-text-color-1: #f8fdfa;
+  --db-text-color-2: #120a2f;
+  --db-accent-color: #0549d1;
+
+  /*box shadows*/
+  --box-shadow-1: rgba(0, 0, 0, 0.308) 2px 2px 3px; /*box shadow for all cards*/
+  --box-shadow-2: 0px 3px 14px 6px rgba(0, 0, 0, 0.12); /*box shadow for all cards*/
+  --box-shadow-3: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;  /*box shadow for all cards*/
+  --box-shadow-4: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+  --box-shadow-5: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+
+  /*Button Colors*/
+  --submit-btn: #9ef01a;
+  --submit-hovered-btn: #83c716;
+  --alert-btn: #d80032;
+  --alert-hovered-btn: #b8042e;
+  --trust-btn: #0353a4;
+  --trust-hovered-btn: #034384;
+}

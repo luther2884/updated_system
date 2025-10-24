@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Activities</title>
+    <link rel="stylesheet" href="Assets/css/ActivityLog.css">
+    <script src="https://kit.fontawesome.com/aa6d55bc68.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div style="padding: 20px;">
+        <h1>Test Recent Activities</h1>
+        
+        <!-- Recent Activities Section -->
+        <div class="recent-activities-section">
+            <div class="recent-activities-header">
+                <h3>Recent Activities</h3>
+                <a href="ActivityLog/activity_log.php" class="view-all-activities">View All Activities</a>
+            </div>
+            <div id="recentActivitiesList" class="recent-activities-list">
+                <div style="text-align: center; padding: 20px; color: #7f8c8d;">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 10px;"></i>
+                    <p>Loading recent activities...</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button onclick="testAPI()" style="padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Test API Directly
+            </button>
+            <button onclick="window.recentActivities.loadRecentActivities()" style="padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Reload Activities
+            </button>
+        </div>
+
+        <div id="debug-info" style="margin-top: 20px; padding: 10px; background: #f8f9fa; border-radius: 5px; font-family: monospace; font-size: 12px;">
+            <h4>Debug Info:</h4>
+            <div id="debug-content">Waiting for test...</div>
+        </div>
+    </div>
+
+    <script src="Assets/js/ActivityLog.js"></script>
+    <script>
+        function testAPI() {
+            const debugDiv = document.getElementById('debug-content');
+            debugDiv.innerHTML = 'Testing API...';
+            
+            fetch('ActivityLog/api.php?action=get_recent_activities&limit=5')
+                .then(response => {
+                    debugDiv.innerHTML += '<br>Response status: ' + response.status;
+                    return response.json();
+                })
+                .then(data => {
+                    debugDiv.innerHTML += '<br>Response data: ' + JSON.stringify(data, null, 2);
+                })
+                .catch(error => {
+                    debugDiv.innerHTML += '<br>Error: ' + error.message;
+                });
+        }
+
+        // Debug: Check if RecentActivities class is available
+        document.addEventListener('DOMContentLoaded', function() {
+            const debugDiv = document.getElementById('debug-content');
+            debugDiv.innerHTML += '<br>DOM loaded. RecentActivities available: ' + (typeof window.recentActivities !== 'undefined');
+            debugDiv.innerHTML += '<br>recentActivitiesList element: ' + (document.getElementById('recentActivitiesList') ? 'Found' : 'Not found');
+        });
+    </script>
+</body>
+</html>

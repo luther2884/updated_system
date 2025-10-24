@@ -1,0 +1,651 @@
+/* inmatemanagement.css */
+/* Reset basics */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: var(--main-background);
+  color: var(--text-color-2);
+  padding: 20px;
+}
+
+body.dark-mode {
+  background-color: var(--dm-main-background) !important;
+  color: var(--dm-text-color-1) !important;
+}
+
+body.dark-mode .container,
+body.dark-mode .title,
+body.dark-mode .table-header {
+  background-color: var(--dm-card-bg) !important;
+  color: var(--dm-text-color-1) !important;
+}
+
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 {
+  color: var(--dm-text-color-2) !important;
+}
+
+.container {
+  max-width: 90%;
+  margin: auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.title h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+/* Table header section */
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.table-header input,
+.table-header select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+#add-inmate-btn {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+#add-inmate-btn:hover {
+  background-color: #2980b9;
+}
+
+/* Table styles */
+.table-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background-color: #0a0441;
+  padding: 12px 10px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  border: 1px #0a0441 solid;
+  color: #fff;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ecf0f1;
+  font-size: 14px;
+  text-align: center;
+}
+
+tr:nth-child(even) {
+  background-color: #f9fbfc;
+}
+
+tr:hover {
+  background-color: #eef3f7;
+}
+
+button {
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  margin: 5px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button.edit-btn {
+  background-color: #27ae60;
+  color: white;
+}
+
+/* Updated button style for Archive (Soft Delete) */
+button.archive-btn {
+  background-color: #e74c3c; /* Red color to signify removal from the active list */
+  color: white;
+}
+
+button.delete-btn { /* Keeping for completeness if still referenced, but should use .archive-btn */
+  background-color: #e74c3c;
+  color: white;
+}
+
+/* Pagination */
+.pagination {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.page-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  align-items: center;
+}
+
+#pagination-control button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+}
+
+#pagination-control button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+/* Modal Container */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal Box */
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 85%;
+  max-width: 1000px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.modal-content h2 {
+  margin-bottom: 10px; /* Reduced margin to make room for indicator */
+  text-align: center;
+  color: #2c3e50;
+}
+
+/* Modal Search Controls */
+.inmate-search-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 15px;
+  border: 1px solid #e1e8ed;
+  border-radius: 8px;
+  background-color: #fcfcfc;
+}
+
+#inmate-search-input {
+  flex-grow: 1;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+#search-inmate-btn {
+  background-color: #f39c12; /* Orange color for search/action */
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+#search-inmate-btn:hover {
+  background-color: #e67e22;
+}
+
+.status-message {
+  padding: 10px 15px;
+  margin-bottom: 15px; /* Added margin-bottom to separate from form */
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.status-message.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status-message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.status-message.loading {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+
+/* ------------------ NEW: Multi-Page Modal (Wizard) Styles ------------------ */
+
+/* Ensures only the current form page is visible */
+.form-page {
+    /* Initially hidden by JS, but this keeps the layout clean */
+    min-height: 400px; /* Gives modal some height even if pages are short */
+}
+
+/* Form Layout Grid (Applies to all pages with the .form-grid class) */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 30px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea { /* Added textarea */
+  margin-top: 5px;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+
+/* Styles for the navigation buttons in the footer */
+#modal-footer button {
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin: 0; /* Override default button margin */
+}
+
+/* Style for the final save button on the last page */
+#submit-form-btn {
+    background-color: #27ae60 !important;
+}
+
+#submit-form-btn:hover {
+    background-color: #1e8449 !important;
+}
+
+/* ------------------ END NEW SECTION ------------------ */
+
+
+/* Close Button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+/* Confirmation modal override to smaller box */
+#confirm-modal .modal-content {
+  width: 100%;
+  max-width: 400px;
+}
+
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  z-index: 2000;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.toast.success {
+  background-color: #27ae60;
+  color: white;
+}
+
+.toast.error {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+button.show-btn {
+  background-color: #f39c12;
+  color: white;
+}
+button.show-btn:hover {
+  opacity: 0.9;
+}
+
+#show-modal .modal-content {
+  width: 90%;
+  max-width: 600px;
+  padding: 25px 30px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#show-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  font-size: 14px;
+}
+
+#show-content strong {
+  color: #2c3e50;
+}
+
+/* Responsive adjustment for the search bar in the modal */
+@media (max-width: 600px) {
+    .inmate-search-section {
+        flex-direction: column;
+    }
+
+    #inmate-search-input,
+    #search-inmate-btn {
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr; /* Stack fields vertically on small screens */
+    }
+
+    #modal-footer {
+        flex-direction: column;
+    }
+
+    #modal-footer button {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+/* Authorized Visitors Styles */
+.visitor-form-section {
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.visitor-form-section h4 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.visitor-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: box-shadow 0.2s ease;
+}
+
+.visitor-card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.visitor-info {
+  flex: 1;
+}
+
+.visitor-name {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.visitor-relationship {
+  color: #666;
+  font-size: 14px;
+}
+
+.visitor-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.visitor-actions button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.view-visitor-btn {
+  background-color: #3498db;
+  color: white;
+}
+
+.view-visitor-btn:hover {
+  background-color: #2980b9;
+}
+
+.remove-visitor-btn {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.remove-visitor-btn:hover {
+  background-color: #c0392b;
+}
+
+.visitor-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.visitor-details-grid .detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.visitor-details-grid .detail-label {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.visitor-details-grid .detail-value {
+  color: #666;
+  font-size: 14px;
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #f5c6cb;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.empty-visitors {
+  text-align: center;
+  color: #666;
+  padding: 40px 20px;
+  font-style: italic;
+}
+
+/* Dark mode for visitor components */
+body.dark-mode .visitor-form-section {
+  background-color: var(--dm-card-bg);
+  border-color: var(--dm-border-color);
+}
+
+body.dark-mode .visitor-card {
+  background-color: var(--dm-card-bg);
+  border-color: var(--dm-border-color);
+}
+
+body.dark-mode .visitor-name {
+  color: var(--dm-text-color-2);
+}
+
+body.dark-mode .visitor-relationship {
+  color: var(--dm-text-color-3);
+}
+
+body.dark-mode .visitor-details-grid .detail-label {
+  color: var(--dm-text-color-2);
+}
+
+body.dark-mode .visitor-details-grid .detail-value {
+  color: var(--dm-text-color-3);
+}
+
+body.dark-mode .empty-visitors {
+  color: var(--dm-text-color-3);
+}
+
+/* Searchable Dropdown Styles for Inmate Management */
+.booking-search-container {
+  position: relative;
+  width: 100%;
+}
+
+#booking-search-input {
+  width: 100%;
+  padding: 10px 40px 10px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  background: white;
+}
+
+.booking-dropdown-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 12px;
+  color: #666;
+  user-select: none;
+  z-index: 2;
+}
+
+.booking-dropdown-arrow:hover {
+  color: #333;
+}
+
+.booking-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.booking-dropdown-option {
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+
+.booking-dropdown-option:hover:not(.disabled) {
+  background-color: #f8f9fa;
+}
+
+.booking-dropdown-option.disabled {
+  color: #999;
+  font-style: italic;
+  background-color: #f8f9fa;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.booking-dropdown-option.disabled:hover {
+  background-color: #f8f9fa;
+  cursor: not-allowed;
+}
+
+.booking-dropdown-option.selected {
+  background-color: #e3f2fd;
+}
+
+.booking-dropdown-option:last-child {
+  border-bottom: none;
+}

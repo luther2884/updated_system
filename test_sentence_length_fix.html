@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Sentence Length Fix</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        button { padding: 10px 15px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        input { padding: 5px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Sentence Length Fix Test</h1>
+    
+    <div class="test-section">
+        <h3>Test 1: Save Sentence with Years, Months, Days</h3>
+        <p>Enter: 1 year, 3 months, 3 days</p>
+        <button onclick="testSave()">Test Save</button>
+        <div id="saveResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 2: Load and Display Sentence</h3>
+        <button onclick="testLoad()">Test Load</button>
+        <div id="loadResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 3: Edit Sentence</h3>
+        <button onclick="testEdit()">Test Edit</button>
+        <div id="editResult"></div>
+    </div>
+
+    <script>
+        async function testSave() {
+            const resultDiv = document.getElementById('saveResult');
+            resultDiv.innerHTML = 'Testing save...';
+            
+            try {
+                const formData = new FormData();
+                formData.append('action', 'save_sentence');
+                formData.append('inmate_id', '1'); // Assuming inmate ID 1 exists
+                formData.append('date_arrested', '2024-01-01');
+                formData.append('date_convicted', '2024-02-01');
+                formData.append('sentence_years', '1');
+                formData.append('sentence_months', '3');
+                formData.append('sentence_days', '3');
+                formData.append('credits', '0');
+                formData.append('status', 'Active');
+                
+                const response = await fetch('../SentenceTracking/api.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    resultDiv.innerHTML = '<div class="success">✅ Save successful: ' + result.message + '</div>';
+                } else {
+                    resultDiv.innerHTML = '<div class="error">❌ Save failed: ' + result.message + '</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+            }
+        }
+        
+        async function testLoad() {
+            const resultDiv = document.getElementById('loadResult');
+            resultDiv.innerHTML = 'Testing load...';
+            
+            try {
+                const response = await fetch('../SentenceTracking/api.php?action=sentences');
+                const result = await response.json();
+                
+                if (result.success && result.data.length > 0) {
+                    const sentence = result.data[0];
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            ✅ Load successful<br>
+                            Years: ${sentence.sentence_length_years}<br>
+                            Months: ${sentence.sentence_length_months}<br>
+                            Days: ${sentence.sentence_length_days}
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = '<div class="error">❌ No sentences found or load failed</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+            }
+        }
+        
+        async function testEdit() {
+            const resultDiv = document.getElementById('editResult');
+            resultDiv.innerHTML = 'Testing edit...';
+            
+            try {
+                // First get a sentence ID
+                const response = await fetch('../SentenceTracking/api.php?action=sentences');
+                const result = await response.json();
+                
+                if (result.success && result.data.length > 0) {
+                    const sentenceId = result.data[0].sentence_id;
+                    
+                    // Now test loading for edit
+                    const editResponse = await fetch(`../SentenceTracking/api.php?action=get_sentence&sentence_id=${sentenceId}`);
+                    const editResult = await editResponse.json();
+                    
+                    if (editResult.success) {
+                        const sentence = editResult.data;
+                        resultDiv.innerHTML = `
+                            <div class="success">
+                                ✅ Edit load successful<br>
+                                Years: ${sentence.sentence_length_years}<br>
+                                Months: ${sentence.sentence_length_months}<br>
+                                Days: ${sentence.sentence_length_days}
+                            </div>
+                        `;
+                    } else {
+                        resultDiv.innerHTML = '<div class="error">❌ Edit load failed: ' + editResult.message + '</div>';
+                    }
+                } else {
+                    resultDiv.innerHTML = '<div class="error">❌ No sentences found for edit test</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+            }
+        }
+    </script>
+</body>
+</html>

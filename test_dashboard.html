@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Dashboard Activities</title>
+    <link rel="stylesheet" href="Assets/css/ActivityLog.css">
+    <script src="https://kit.fontawesome.com/aa6d55bc68.js" crossorigin="anonymous"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .debug { background: #f8f9fa; padding: 10px; margin: 10px 0; border-radius: 5px; font-family: monospace; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Test Dashboard Activities</h1>
+        
+        <div class="debug" id="debug-info">
+            <h4>Debug Console:</h4>
+            <div id="debug-content">Loading...</div>
+        </div>
+
+        <!-- Recent Activities Section (same as dashboard) -->
+        <div class="recent-activities-section">
+            <div class="recent-activities-header">
+                <h3>Recent Activities</h3>
+                <a href="ActivityLog/activity_log.php" class="view-all-activities">View All Activities</a>
+            </div>
+            <div id="recentActivitiesList" class="recent-activities-list">
+                <div style="text-align: center; padding: 20px; color: #7f8c8d;">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 10px;"></i>
+                    <p>Loading recent activities...</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button onclick="testDirectAPI()" style="padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 10px;">
+                Test API Directly
+            </button>
+            <button onclick="reloadActivities()" style="padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Reload Activities
+            </button>
+        </div>
+    </div>
+
+    <script src="debug_activities.js"></script>
+    <script>
+        // Override console.log to show in our debug div
+        const originalLog = console.log;
+        const originalError = console.error;
+        const debugDiv = document.getElementById('debug-content');
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            debugDiv.innerHTML += '<br>LOG: ' + args.join(' ');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            debugDiv.innerHTML += '<br>ERROR: ' + args.join(' ');
+        };
+
+        function testDirectAPI() {
+            debugDiv.innerHTML += '<br>Testing API directly...';
+            fetch('ActivityLog/api.php?action=get_recent_activities&limit=5')
+                .then(response => {
+                    debugDiv.innerHTML += '<br>Response status: ' + response.status;
+                    return response.json();
+                })
+                .then(data => {
+                    debugDiv.innerHTML += '<br>Response data: ' + JSON.stringify(data, null, 2);
+                })
+                .catch(error => {
+                    debugDiv.innerHTML += '<br>Fetch error: ' + error.message;
+                });
+        }
+
+        function reloadActivities() {
+            if (window.recentActivities) {
+                debugDiv.innerHTML += '<br>Reloading activities...';
+                window.recentActivities.loadRecentActivities();
+            } else {
+                debugDiv.innerHTML += '<br>recentActivities not available!';
+            }
+        }
+    </script>
+</body>
+</html>

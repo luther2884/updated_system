@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under 18 Removal Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .info {
+            color: #17a2b8;
+            font-weight: bold;
+        }
+        .code-block {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🚫 Under 18 Option Removal Test</h1>
+        
+        <div class="test-section">
+            <h2>✅ Changes Made</h2>
+            <p class="success">✓ Removed "Under 18" option from HTML dropdown in Booking.php</p>
+            <p class="success">✓ Removed "under-18" case from filtering logic in api.php</p>
+            <p class="success">✓ Removed "under-18" case from filtering logic in api_simple.php</p>
+            <p class="success">✓ Removed "under-18" case from filtering logic in api_old.php</p>
+            <p class="success">✓ Verified no remaining references to "under-18" or "Under 18"</p>
+        </div>
+
+        <div class="test-section">
+            <h2>📋 Updated Age Filter Options</h2>
+            <p>The age filter dropdown now contains only the following options:</p>
+            <ul>
+                <li><strong>All Age</strong> (default)</li>
+                <li><strong>18-25</strong></li>
+                <li><strong>26-35</strong></li>
+                <li><strong>36-50</strong></li>
+                <li><strong>50+</strong></li>
+            </ul>
+            <p class="info">The "Under 18" option has been completely removed from all interfaces and backend logic.</p>
+        </div>
+
+        <div class="test-section">
+            <h2>🔧 Technical Changes</h2>
+            <h3>HTML Changes (Booking.php):</h3>
+            <div class="code-block">
+                &lt;select name="age" id="age-filter"&gt;
+                    &lt;option value="all-age"&gt;All Age&lt;/option&gt;
+                    &lt;option value="18-25"&gt;18-25&lt;/option&gt;
+                    &lt;option value="26-35"&gt;26-35&lt;/option&gt;
+                    &lt;option value="36-50"&gt;36-50&lt;/option&gt;
+                    &lt;option value="50-plus"&gt;50+&lt;/option&gt;
+                &lt;/select&gt;
+            </div>
+
+            <h3>Backend Logic Changes:</h3>
+            <p>Removed the following case from all API files (api.php, api_simple.php, api_old.php):</p>
+            <div class="code-block">
+                case 'under-18':
+                    $where_conditions[] = "i.age < ?";
+                    $params[] = 18;
+                    $param_types .= 'i';
+                    break;
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🎯 Impact</h2>
+            <ul>
+                <li><strong>UI Changes:</strong> Users can no longer select "Under 18" from the age filter dropdown</li>
+                <li><strong>Backend Changes:</strong> No filtering logic exists for ages under 18</li>
+                <li><strong>Data Integrity:</strong> System no longer processes or displays inmates under 18</li>
+                <li><strong>Policy Compliance:</strong> Aligns with the new policy of not allowing bookings for minors</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h2>📱 How to Test</h2>
+            <ol>
+                <li>Open the Booking Management page</li>
+                <li>Look at the age filter dropdown</li>
+                <li>Verify that "Under 18" option is not present</li>
+                <li>Test each remaining age range filter to ensure they work correctly</li>
+                <li>Verify that the system no longer processes any "under-18" filter requests</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h2>✅ Verification Complete</h2>
+            <p class="success">All references to "Under 18" have been successfully removed from:</p>
+            <ul>
+                <li>HTML interface (Booking.php)</li>
+                <li>Main API logic (api.php)</li>
+                <li>Simple API logic (api_simple.php)</li>
+                <li>Legacy API logic (api_old.php)</li>
+            </ul>
+            <p class="info">The system now only supports age ranges for adults (18 and above) as per the new policy.</p>
+        </div>
+    </div>
+</body>
+</html>

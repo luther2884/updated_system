@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Phone Display Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        button { padding: 10px 15px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .phone-cell { background-color: #e8f5e8; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Staff Phone Display Test</h1>
+    
+    <div class="test-section">
+        <h3>Test 1: Debug Full Name Field</h3>
+        <button onclick="testFullNameField()">Test Full Name Field</button>
+        <div id="fullNameResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 2: Complete Debug Analysis</h3>
+        <button onclick="testCompleteDebug()">Run Complete Debug</button>
+        <div id="debugResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 3: Add Staff with Phone</h3>
+        <form id="test-form">
+            <input type="text" id="test-name" placeholder="Full Name" value="Test User" required>
+            <input type="text" id="test-badge" placeholder="Badge Number" value="TEST-001" required>
+            <select id="test-position" required>
+                <option value="Police Captain">Police Captain</option>
+            </select>
+            <input type="email" id="test-email" placeholder="Email" value="test@example.com">
+            <input type="tel" id="test-phone" placeholder="Phone Number" value="09123456789" required>
+            <button type="submit">Add Test Staff</button>
+        </form>
+        <div id="addResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 4: Check Staff Management Page</h3>
+        <p>After adding staff, check the <a href="../StaffManagement/staff_content.php" target="_blank">Staff Management page</a> to see if phone numbers are displaying.</p>
+    </div>
+
+    <script>
+        const API_ENDPOINT = '../StaffManagement/api.php';
+        
+        document.getElementById('test-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const resultDiv = document.getElementById('addResult');
+            resultDiv.innerHTML = 'Adding test staff...';
+            
+            try {
+                const fullName = document.getElementById('test-name').value.trim();
+                const badgeNumber = document.getElementById('test-badge').value.trim();
+                const position = document.getElementById('test-position').value;
+                const email = document.getElementById('test-email').value.trim();
+                const phone = document.getElementById('test-phone').value.trim();
+                
+                // Split full name
+                const nameParts = fullName.split(' ', 2);
+                const firstName = nameParts[0];
+                const lastName = nameParts.length > 1 ? nameParts[1] : '';
+                
+                const formData = new FormData();
+                formData.append('action', 'save_staff');
+                formData.append('first_name', firstName);
+                formData.append('last_name', lastName);
+                formData.append('position', position);
+                formData.append('badge_number', badgeNumber);
+                formData.append('email', email);
+                formData.append('phone', phone);
+                formData.append('status', 'Active');
+                
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    resultDiv.innerHTML = '<div class="success">✅ Test staff added successfully: ' + result.message + '</div>';
+                    // Clear form for next test
+                    document.getElementById('test-name').value = 'Test User ' + Date.now();
+                    document.getElementById('test-badge').value = 'TEST-' + Date.now();
+                } else {
+                    resultDiv.innerHTML = '<div class="error">❌ Error: ' + result.message + '</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+            }
+        });
+        
+        async function testFullNameField() {
+            const resultDiv = document.getElementById('fullNameResult');
+            resultDiv.innerHTML = 'Testing full name field...';
+            
+            try {
+                const response = await fetch('../debug_full_name_field.php');
+                const html = await response.text();
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+            }
+        }
+        
+        async function testCompleteDebug() {
+            const resultDiv = document.getElementById('debugResult');
+            resultDiv.innerHTML = 'Running complete debug...';
+            
+            try {
+                const response = await fetch('../debug_staff_phone_complete.php');
+                const html = await response.text();
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+            }
+        }
+    </script>
+</body>
+</html>

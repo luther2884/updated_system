@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Files Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .file-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .file-item {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #f9f9f9;
+        }
+        .file-type {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .file-name {
+            font-size: 12px;
+            color: #666;
+        }
+        .booking-selector {
+            margin: 10px 0;
+        }
+        .booking-selector select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Booking Files System Test</h1>
+        <p>This page helps test and debug the booking files system.</p>
+        
+        <div class="test-section">
+            <h3>1. Test File Loading for Specific Booking</h3>
+            <div class="booking-selector">
+                <label for="booking-select">Select Booking ID:</label>
+                <select id="booking-select">
+                    <option value="1">Booking 1</option>
+                    <option value="2">Booking 2</option>
+                    <option value="3">Booking 3</option>
+                    <option value="50">Booking 50</option>
+                    <option value="100">Booking 100</option>
+                </select>
+                <button class="test-button" onclick="testFileLoading()">Load Files</button>
+            </div>
+            <div id="file-loading-result" class="result" style="display: none;"></div>
+            <div id="file-list" class="file-list"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>2. Test File Upload (Simulation)</h3>
+            <p>This simulates the file upload process to test if files are properly linked to bookings.</p>
+            <button class="test-button" onclick="simulateFileUpload()">Simulate File Upload</button>
+            <div id="upload-result" class="result" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>3. Test All Bookings Files</h3>
+            <p>Check files for multiple bookings to see if they're properly separated.</p>
+            <button class="test-button" onclick="testAllBookings()">Test All Bookings</button>
+            <div id="all-bookings-result" class="result" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>4. Debug Information</h3>
+            <button class="test-button" onclick="showDebugInfo()">Show Debug Info</button>
+            <div id="debug-info" class="result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'Booking/api.php';
+        
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.textContent = message;
+            element.className = `result ${type}`;
+        }
+        
+        function showFileList(files, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            if (files.length === 0) {
+                container.innerHTML = '<p style="color: #666; font-style: italic;">No files found</p>';
+                return;
+            }
+            
+            files.forEach(file => {
+                const fileDiv = document.createElement('div');
+                fileDiv.className = 'file-item';
+                fileDiv.innerHTML = `
+                    <div class="file-type">${file.file_type.toUpperCase()}</div>
+                    <div class="file-name">${file.original_name}</div>
+                    <div style="font-size: 10px; color: #999;">${file.uploaded_at}</div>
+                `;
+                container.appendChild(fileDiv);
+            });
+        }
+        
+        async function testFileLoading() {
+            const bookingId = document.getElementById('booking-select').value;
+            showResult('file-loading-result', 'Loading files...', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE}?action=get_files&booking_id=${bookingId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const fileCount = data.files ? data.files.length : 0;
+                    showResult('file-loading-result', `✅ Found ${fileCount} files for booking ${bookingId}`, 'success');
+                    showFileList(data.files || [], 'file-list');
+                    
+                    // Log detailed info
+                    console.log(`Files for booking ${bookingId}:`, data.files);
+                } else {
+                    showResult('file-loading-result', `❌ ${data.message}`, 'error');
+                    showFileList([], 'file-list');
+                }
+            } catch (error) {
+                showResult('file-loading-result', `❌ Error: ${error.message}`, 'error');
+                showFileList([], 'file-list');
+            }
+        }
+        
+        async function simulateFileUpload() {
+            showResult('upload-result', 'Simulating file upload...', 'info');
+            
+            // This would normally be done through the actual booking form
+            // For testing, we'll just check if the API endpoints are working
+            try {
+                const response = await fetch(`${API_BASE}?action=get_files&booking_id=1`);
+                const data = await response.json();
+                
+                if (data.success !== undefined) {
+                    showResult('upload-result', '✅ File API is working correctly', 'success');
+                } else {
+                    showResult('upload-result', '❌ File API is not responding correctly', 'error');
+                }
+            } catch (error) {
+                showResult('upload-result', `❌ Error testing API: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testAllBookings() {
+            showResult('all-bookings-result', 'Testing all bookings...', 'info');
+            
+            const bookingIds = [1, 2, 3, 50, 100];
+            const results = [];
+            
+            for (const bookingId of bookingIds) {
+                try {
+                    const response = await fetch(`${API_BASE}?action=get_files&booking_id=${bookingId}`);
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        const fileCount = data.files ? data.files.length : 0;
+                        results.push(`Booking ${bookingId}: ${fileCount} files`);
+                    } else {
+                        results.push(`Booking ${bookingId}: Error - ${data.message}`);
+                    }
+                } catch (error) {
+                    results.push(`Booking ${bookingId}: Error - ${error.message}`);
+                }
+            }
+            
+            showResult('all-bookings-result', results.join('<br>'), 'info');
+        }
+        
+        function showDebugInfo() {
+            const debugInfo = `
+                <strong>Debug Information:</strong><br>
+                • API Base URL: ${API_BASE}<br>
+                • Current Time: ${new Date().toISOString()}<br>
+                • User Agent: ${navigator.userAgent}<br>
+                • Console: Check browser console for detailed logs<br>
+                <br>
+                <strong>Common Issues:</strong><br>
+                • Files not showing: Check if files exist in upload directories<br>
+                • Same files for all bookings: Check database linking<br>
+                • Files disappearing: Check file persistence and database records<br>
+                <br>
+                <strong>Next Steps:</strong><br>
+                1. Check browser console for errors<br>
+                2. Verify files exist in upload directories<br>
+                3. Check database records in booking_files table<br>
+                4. Test file upload through actual booking form
+            `;
+            showResult('debug-info', debugInfo, 'info');
+        }
+        
+        // Auto-load files for booking 1 on page load
+        window.onload = function() {
+            testFileLoading();
+        };
+    </script>
+</body>
+</html>
+

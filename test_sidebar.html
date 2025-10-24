@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar Test</title>
+    <link rel="stylesheet" href="Assets/css/EnhancedSidebar.css">
+    <link rel="stylesheet" href="Assets/css/dashboard.css">
+    <script src="https://kit.fontawesome.com/aa6d55bc68.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Test Sidebar -->
+    <nav class="sidebar-container" id="contentSideBtn">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <img src="Assets/images/pnp-logo.png" alt="Logo" class="logo-img">
+                <span class="logo-text">Jail Management</span>
+            </div>
+            <div class="close-Button" id="closeSideBtn">
+                <i class="fa-solid fa-times"></i>
+            </div>
+        </div>
+        
+        <div class="sidebar-content">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-page="../Dashboard/dashboard_content.php">
+                        <i class="fa-solid fa-house-chimney"></i>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="../Booking/Booking.php">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span class="nav-text">Booking</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="../InmateManagement/inmatemanagement.php">
+                        <i class="fa-solid fa-user-injured"></i>
+                        <span class="nav-text">Inmate Management</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <img src="Assets/images/admin-colored.png" alt="User Avatar">
+                </div>
+                <div class="user-details">
+                    <span class="user-name">Test Admin</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+            </div>
+            <div class="sidebar-actions">
+                <a href="#" class="action-btn" title="Settings">
+                    <i class="fa-solid fa-cog"></i>
+                </a>
+                <a href="#" class="action-btn" title="Logout">
+                    <i class="fa-solid fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Toggle Button -->
+    <div class="sidebar-toggle-btn" id="sidebarToggle">
+        <img src="Assets/images/hamburger.png" height="20" width="20" alt="Toggle Sidebar">
+    </div>
+
+    <!-- Main Content -->
+    <section id="main-content" class="main-content-container">
+        <h1>Sidebar Test Page</h1>
+        <p>If you can see the sidebar on the left, it's working correctly!</p>
+        <p>On desktop, the sidebar should be visible by default.</p>
+        <p>On mobile, click the hamburger menu to show/hide the sidebar.</p>
+    </section>
+
+    <script src="Assets/js/EnhancedSidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Download Functionality</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Download Functionality Test</h1>
+        <p>This page tests the new download functionality for booking files.</p>
+        
+        <div class="test-section">
+            <h3>Test 1: API Endpoint Check</h3>
+            <p>Test if the download API endpoint is accessible:</p>
+            <button class="test-button" onclick="testDownloadAPI()">Test Download API</button>
+            <div id="api-result" class="result" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Test 2: File List API</h3>
+            <p>Test if the file list API works (replace 1 with an actual booking ID):</p>
+            <input type="number" id="booking-id" placeholder="Enter Booking ID" value="1" style="padding: 8px; margin-right: 10px;">
+            <button class="test-button" onclick="testFileListAPI()">Test File List API</button>
+            <div id="file-list-result" class="result" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Test 3: Download Files</h3>
+            <p>Test the actual download functionality:</p>
+            <button class="test-button" onclick="testDownloadFiles()">Test Download Files</button>
+            <div id="download-result" class="result" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Instructions</h3>
+            <ol>
+                <li>Make sure you have a booking with files in the database</li>
+                <li>Update the booking ID in Test 2 to match an existing booking</li>
+                <li>Run the tests to verify the functionality works</li>
+                <li>Check the browser's download folder for the zip file</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '../Booking/api.php';
+        
+        function showResult(elementId, message, isSuccess) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.textContent = message;
+            element.className = `result ${isSuccess ? 'success' : 'error'}`;
+        }
+        
+        async function testDownloadAPI() {
+            try {
+                const response = await fetch(`${API_BASE}?action=download_files&booking_id=1`);
+                if (response.ok) {
+                    showResult('api-result', '✅ Download API endpoint is accessible', true);
+                } else {
+                    showResult('api-result', `❌ API returned status: ${response.status}`, false);
+                }
+            } catch (error) {
+                showResult('api-result', `❌ Error: ${error.message}`, false);
+            }
+        }
+        
+        async function testFileListAPI() {
+            const bookingId = document.getElementById('booking-id').value;
+            if (!bookingId) {
+                showResult('file-list-result', '❌ Please enter a booking ID', false);
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}?action=get_files&booking_id=${bookingId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const fileCount = data.files ? data.files.length : 0;
+                    showResult('file-list-result', `✅ Found ${fileCount} files for booking ${bookingId}`, true);
+                    if (data.files && data.files.length > 0) {
+                        console.log('Files found:', data.files);
+                    }
+                } else {
+                    showResult('file-list-result', `❌ ${data.message}`, false);
+                }
+            } catch (error) {
+                showResult('file-list-result', `❌ Error: ${error.message}`, false);
+            }
+        }
+        
+        async function testDownloadFiles() {
+            const bookingId = document.getElementById('booking-id').value;
+            if (!bookingId) {
+                showResult('download-result', '❌ Please enter a booking ID', false);
+                return;
+            }
+            
+            try {
+                // Create a temporary link to trigger download
+                const downloadUrl = `${API_BASE}?action=download_files&booking_id=${bookingId}`;
+                
+                const link = document.createElement('a');
+                link.href = downloadUrl;
+                link.download = `booking_${bookingId}_files.zip`;
+                link.style.display = 'none';
+                
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                showResult('download-result', '✅ Download initiated! Check your downloads folder.', true);
+            } catch (error) {
+                showResult('download-result', `❌ Error: ${error.message}`, false);
+            }
+        }
+    </script>
+</body>
+</html>
+

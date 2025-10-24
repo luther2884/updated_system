@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .console-output { background: #000; color: #0f0; padding: 15px; border-radius: 5px; font-family: monospace; font-size: 12px; height: 300px; overflow-y: auto; margin: 10px 0; }
+        .btn { background: #3498db; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Console Test for Recent Activities</h1>
+        <p>This will test the API call and show any errors in the console below:</p>
+        
+        <button onclick="testAPI()" class="btn">Test API Call</button>
+        <button onclick="testFromDashboard()" class="btn">Test Dashboard Path</button>
+        <button onclick="clearConsole()" class="btn">Clear Console</button>
+        
+        <div class="console-output" id="console"></div>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // Override console.log to show in our div
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        const consoleDiv = document.getElementById('console');
+        
+        function addToConsole(message, type = 'log') {
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'error' ? '#f00' : type === 'warn' ? '#ff0' : '#0f0';
+            consoleDiv.innerHTML += `<div style="color: ${color}">[${timestamp}] ${type.toUpperCase()}: ${message}</div>`;
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole(args.join(' '), 'log');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole(args.join(' '), 'error');
+        };
+        
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            addToConsole(args.join(' '), 'warn');
+        };
+
+        async function testAPI() {
+            console.log('Testing API call...');
+            try {
+                const response = await fetch('ActivityLog/api.php?action=get_recent_activities&limit=5');
+                console.log('Response status:', response.status);
+                console.log('Response headers:', [...response.headers.entries()]);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('Response data:', JSON.stringify(data, null, 2));
+                
+                document.getElementById('result').innerHTML = `
+                    <h3>Success!</h3>
+                    <p>Found ${data.data.length} activities</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                console.error('API Error:', error.message);
+                document.getElementById('result').innerHTML = `
+                    <h3>Error!</h3>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+
+        async function testFromDashboard() {
+            console.log('Testing API call from Dashboard path...');
+            try {
+                const response = await fetch('../ActivityLog/api.php?action=get_recent_activities&limit=5');
+                console.log('Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('Response data:', JSON.stringify(data, null, 2));
+                
+                document.getElementById('result').innerHTML = `
+                    <h3>Success from Dashboard path!</h3>
+                    <p>Found ${data.data.length} activities</p>
+                `;
+            } catch (error) {
+                console.error('Dashboard path Error:', error.message);
+                document.getElementById('result').innerHTML = `
+                    <h3>Error from Dashboard path!</h3>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+
+        function clearConsole() {
+            consoleDiv.innerHTML = '';
+        }
+
+        // Test on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded, testing API...');
+            testAPI();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Redirect Fix Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        .success { color: #28a745; background-color: #d4edda; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        .info { color: #0c5460; background-color: #d1ecf1; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        .btn { background-color: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 10px 5px; }
+        .btn:hover { background-color: #0056b3; }
+        .btn-success { background-color: #28a745; }
+        .btn-success:hover { background-color: #1e7e34; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Login Redirect Fix</h1>
+        
+        <div class="success">
+            <h3>✅ Login Redirect Links Fixed!</h3>
+            <p>All login links in the password reset flow now redirect to the new admin login page.</p>
+        </div>
+        
+        <div class="info">
+            <h3>🔧 What Was Fixed:</h3>
+            <ul>
+                <li><strong>Password Reset Success Message:</strong> "Login" link now goes to <code>../Admin/admin_login.php</code></li>
+                <li><strong>Forgot Password Page:</strong> "Remembered your password? Login" link now goes to <code>../Admin/admin_login.php</code></li>
+            </ul>
+        </div>
+        
+        <div class="info">
+            <h3>🧪 Test the Complete Flow:</h3>
+            <ol>
+                <li><strong>Step 1:</strong> Go to forgot password page</li>
+                <li><strong>Step 2:</strong> Enter your email and request password reset</li>
+                <li><strong>Step 3:</strong> Check your email for the reset link</li>
+                <li><strong>Step 4:</strong> Click the reset link and change your password</li>
+                <li><strong>Step 5:</strong> Click the "Login" link in the success message</li>
+                <li><strong>Expected:</strong> You should be redirected to the new admin login page (not the old one)</li>
+            </ol>
+        </div>
+        
+        <div class="success">
+            <h3>🎯 Expected Results:</h3>
+            <p>After successfully changing your password, clicking the "Login" link will take you to:</p>
+            <p><strong>✅ New Admin Login Page:</strong> <code>Admin/admin_login.php</code> (the modern, dark-themed login form)</p>
+            <p><strong>❌ NOT the Old Login Page:</strong> <code>Auth/login.php</code> (the old login/signup form)</p>
+        </div>
+        
+        <p>
+            <a href="Auth/forgot_password.php" class="btn btn-success">Test Forgot Password Flow</a>
+            <a href="Admin/admin_login.php" class="btn">View New Admin Login</a>
+        </p>
+    </div>
+</body>
+</html>

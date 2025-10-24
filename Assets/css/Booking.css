@@ -1,0 +1,1299 @@
+* {
+    list-style: none;
+    box-sizing: border-box;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Targets the entire scrollbar */
+::-webkit-scrollbar {
+  width: 12px; /* Set the width for vertical scrollbars */
+  height: 12px; /* Set the height for horizontal scrollbars */
+}
+
+/* The track (the area the thumb moves along) */
+::-webkit-scrollbar-track {
+  background: #f1f1f1; /* Light gray background */
+  border-radius: 10px; /* Optional: Rounded corners for the track */
+}
+
+/* The draggable scrolling element (the "thumb") */
+::-webkit-scrollbar-thumb {
+  background: #0e0736; /* Darker gray thumb color */
+  border-radius: 10px; /* Optional: Rounded corners for the thumb */
+  border: 2px white solid;
+}
+
+/* The thumb on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555; /* Even darker gray on hover */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--main-background);
+    color: var(--text-color-2);
+}
+
+body.dark-mode {
+    background-color: var(--dm-main-background) !important;
+    color: var(--dm-text-color-1) !important;
+}
+
+body.dark-mode .container,
+body.dark-mode .title,
+body.dark-mode .table-header {
+    background-color: var(--dm-card-bg) !important;
+    color: var(--dm-text-color-1) !important;
+}
+
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 {
+    color: var(--dm-text-color-2) !important;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 50px 200px 20px 200px;
+}
+
+.title {
+    padding: 10px;
+    background: linear-gradient(90deg, #00C9FF 0%, #92FE9D 100%);
+    border-radius: 5px;
+}
+.title h1 {
+    text-align: center;
+    color: #060148;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.table-header {
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 15px;
+    background-color: #ffffff;
+    border-bottom: 1px rgb(159, 159, 159) solid;
+    border-top: 1px rgb(159, 159, 159) solid;
+}
+
+#add-booking-btn {
+    padding: 5px 10px;
+    border-radius: 2px;
+    background-color: #00ff08;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+    border: 1px black solid;
+    outline: none;
+}
+
+#add-booking-btn:hover {
+    transform: translateY(-2px);
+    border-bottom: 3px black solid;
+}
+
+#search-input {
+    outline: none;
+    border: 1px black solid;
+    border-radius: 5px;
+    width: 250px;
+    padding: 5px 15px;
+    font-size: 16px;
+}
+
+#search-input:focus {
+    border: 1px blue solid;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-buttons select {
+    border: 1px black solid;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.filter-buttons select:focus {
+    border: 1px rgb(7, 15, 241) solid;
+}
+
+.table-content {
+    overflow-x: auto;
+    height: 450px;
+}
+
+/* Table container and font */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Removes space between borders */
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Header cells */
+th {
+    background-color: #0a0441;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    text-align: center;
+    padding: 12px 15px;
+    font-size: 15px;
+    border: 1px #0a0441 solid;
+}
+
+thead {
+    box-shadow: -1px 7px 25px 0px rgba(0,0,0,0.52);
+    -webkit-box-shadow: -1px 7px 25px 0px rgba(0, 0, 0, 0.101);
+    -moz-box-shadow: -1px 7px 25px 0px rgba(0,0,0,0.52);
+}
+
+/* Body cells */
+td {
+    padding: 12px 15px;
+    height: 20px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+    background-color: #e8f5ff;
+    transition: background-color 0.3s ease;
+}
+
+.edit-btn, .delete-btn, .show-details-btn { /* Added .show-details-btn */
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-size: 14px;
+    transition: background-color 0.3s;
+    margin-right: 5px; /* Spacing between buttons */
+}
+
+/* Ensure action buttons inside table rows are visible (override global notification styles) */
+.actions-inline .delete-btn,
+.actions-inline .edit-btn,
+.actions-inline .show-details-btn {
+    opacity: 1 !important; /* notification CSS set delete-btn opacity:0 globally; override here */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto; /* avoid full-width buttons inside action cell */
+    margin: 0 4px;
+    padding: 6px 10px;
+    color: #fff;
+    text-align: center; /* center text horizontally */
+    vertical-align: middle; /* align inline elements */
+    line-height: normal; /* reset any inherited line-height */
+    min-height: 28px; /* ensure enough height for vertical centering */
+    box-sizing: border-box;
+}
+
+.actions-inline .delete-btn {
+    background-color: #dc3545;
+    border: 1px solid #000;
+}
+
+.actions-inline .delete-btn:hover {
+    background-color: #c82333;
+}
+
+.edit-btn {
+    background-color: #007bff;
+}
+
+.edit-btn:hover {
+    background-color: #0056b3;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    padding: 10px;
+    color: black;
+    border: 1px black solid;
+    width: 100%;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+    border: 1px black solid;
+}
+
+.show-details-btn { /* New button style */
+    background-color: #28a745; /* Green color */
+}
+
+.show-details-btn:hover {
+    background-color: #218838;
+}
+
+.pagination {
+    height: 50px;
+    width: 100%;
+    position: static;
+    margin: 12px 0 0 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 5px 0 5px;
+}
+
+.pagination span {
+    display: flex;
+    align-items: center;
+    padding: 5px;
+}
+
+.pagination button {
+    border: 1px rgb(22, 15, 233) solid;
+    width: 80px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #fff;
+    background: rgb(22, 15, 233);
+}
+
+.pagination button:hover {
+    transform: translateY(-2px);
+    border-bottom: 3px rgb(10, 6, 108) solid;
+    color: rgb(255, 255, 255);
+}
+
+.page-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Modal styling */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1061; /* above header/sidebar */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    padding-top: 50px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 800px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1062; /* ensure above overlay */
+}
+
+.close-btn {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.modal-content h2 {
+    text-align: center;
+    color: #1a237e;
+    margin-bottom: 20px;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-content form label {
+    font-weight: 500;
+    color: #555;
+}
+
+.modal-content form input[type="text"],
+.modal-content form input[type="number"],
+.modal-content form input[type="datetime-local"],
+.modal-content form select,
+.modal-content form input[type="file"] { /* Added file input styling */
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.modal-content form button {
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.modal-content form button:hover {
+    background-color: #45a049;
+}
+
+/* Styles for the new existing files display section within the modal */
+#existing-files-display {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+#existing-files-display h3 {
+    color: #333;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+    margin-top: 0; /* Reset margin for first h3 */
+    margin-bottom: 10px;
+}
+
+#existing-files-display h4 {
+    color: #555;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+#existing-files-display ul {
+    list-style: disc inside;
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+
+#existing-files-display li {
+    margin-bottom: 3px;
+}
+
+#existing-files-display a {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+#existing-files-display a:hover {
+    color: #0056b3;
+}
+
+#no-existing-files {
+    font-style: italic;
+    color: #777;
+}
+
+/* Toast message styles */
+.message-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    transform: translateX(100%);
+}
+
+.message-box.toast {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.message-box.success {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.message-box.error {
+    background-color: #f44336;
+    color: white;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Webcam Interface Styles */
+#webcam-section {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+#webcam-toggle-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#webcam-toggle-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+#webcam-interface {
+    margin-top: 15px;
+}
+
+#webcam-video {
+    width: 100%;
+    max-width: 400px;
+    height: 300px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    background-color: #000;
+    display: block;
+}
+
+#capture-btn, #close-webcam-btn {
+    padding: 12px 24px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    min-width: 140px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#capture-btn {
+    background-color: #28a745;
+    margin-right: 10px;
+}
+
+#capture-btn:hover {
+    background-color: #218838;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+#capture-btn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.7;
+}
+
+#close-webcam-btn {
+    background-color: #dc3545;
+}
+
+#close-webcam-btn:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+#captured-images-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.captured-image-item {
+    position: relative;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.captured-image-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.captured-image-item img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    display: block;
+}
+
+.captured-image-remove {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(220, 53, 69, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.3s;
+}
+
+.captured-image-remove:hover {
+    background: rgba(220, 53, 69, 1);
+}
+
+.captured-image-filename {
+    font-size: 10px;
+    padding: 2px 5px;
+    background-color: rgba(0,0,0,0.7);
+    color: white;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#no-captured-images {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* Responsive design for webcam interface */
+@media (max-width: 768px) {
+    #webcam-interface > div {
+        flex-direction: column;
+    }
+    
+    #webcam-video {
+        max-width: 100%;
+        height: 250px;
+    }
+    
+    #captured-images-container {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 8px;
+    }
+    
+    .captured-image-item img {
+        height: 80px;
+    }
+    
+    /* Mobile button adjustments */
+    #capture-btn, #close-webcam-btn {
+        width: 100%;
+        max-width: 300px;
+        margin: 5px 0;
+        padding: 14px 20px;
+        font-size: 16px;
+    }
+    
+    #capture-btn {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    #webcam-video {
+        height: 200px;
+    }
+    
+    #capture-btn, #close-webcam-btn {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+}
+
+/* Dark mode support for webcam interface */
+body.dark-mode #webcam-section {
+    background-color: var(--dm-card-bg);
+    border-color: var(--dm-border-color);
+}
+
+body.dark-mode #captured-images-container {
+    background-color: var(--dm-card-bg);
+    border-color: var(--dm-border-color);
+}
+
+body.dark-mode #no-captured-images {
+    background-color: var(--dm-card-bg);
+    border-color: var(--dm-border-color);
+    color: var(--dm-text-color-2);
+}
+
+body.dark-mode .captured-image-item {
+    background-color: var(--dm-card-bg);
+    border-color: var(--dm-border-color);
+}
+
+/* Age validation styles */
+#age.error {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+#age.valid {
+    border-color: #28a745 !important;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.age-error-message {
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 5px;
+    display: block;
+    font-weight: 500;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Save button disabled state */
+#save-btn:disabled {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    background-color: #6c757d !important;
+    border-color: #6c757d !important;
+}
+
+#save-btn:disabled:hover {
+    background-color: #6c757d !important;
+    border-color: #6c757d !important;
+    transform: none !important;
+}
+
+/* Animation for error messages */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Dark mode support for age validation */
+body.dark-mode #age.error {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+body.dark-mode #age.valid {
+    border-color: #28a745 !important;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+body.dark-mode .age-error-message {
+    color: #dc3545;
+}
+
+body.dark-mode #save-btn:disabled {
+    background-color: #495057 !important;
+    border-color: #495057 !important;
+}
+
+/* Fingerprint Scanner Styles */
+#fingerprint-section {
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+#fingerprint-section:hover {
+    border-color: #28a745;
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.2);
+}
+
+#fingerprint-scan-btn {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+#fingerprint-scan-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+}
+
+#fingerprint-scanner-interface {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#fingerprint-scanner {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border: 3px solid #28a745;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+#fingerprint-scanner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(40, 167, 69, 0.1) 50%, transparent 70%);
+    animation: scanner-sweep 3s infinite;
+}
+
+@keyframes scanner-sweep {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+#start-fingerprint-scan-btn {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+#start-fingerprint-scan-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+}
+
+#start-fingerprint-scan-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#close-fingerprint-scanner-btn {
+    background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+#close-fingerprint-scanner-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+}
+
+#scanned-fingerprints-container {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+#scanned-fingerprints-container > div {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#scanned-fingerprints-container > div:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    border-color: #28a745;
+}
+
+#scanned-fingerprints-container button {
+    transition: all 0.3s ease;
+}
+
+#scanned-fingerprints-container button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4);
+}
+
+#no-scanned-fingerprints {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* Dark mode support for fingerprint scanner */
+body.dark-mode #fingerprint-section {
+    background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+    border-color: #444;
+}
+
+body.dark-mode #fingerprint-scanner-interface {
+    background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+}
+
+body.dark-mode #scanned-fingerprints-container {
+    background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+    border-color: #444;
+}
+
+body.dark-mode #scanned-fingerprints-container > div {
+    background: #333;
+    border-color: #555;
+}
+
+body.dark-mode #no-scanned-fingerprints {
+    background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+    border-color: #555;
+    color: #aaa;
+}
+
+/* Emergency Contact Information Section */
+.emergency-contact-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.emergency-contact-section h3 {
+    color: #1a237e;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.emergency-contact-section label {
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.emergency-contact-section input[type="text"],
+.emergency-contact-section input[type="email"],
+.emergency-contact-section input[type="tel"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.emergency-contact-section input[type="text"]:focus,
+.emergency-contact-section input[type="email"]:focus,
+.emergency-contact-section input[type="tel"]:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Dark mode support for emergency contact section */
+body.dark-mode .emergency-contact-section {
+    border-top-color: var(--dm-border-color);
+}
+
+body.dark-mode .emergency-contact-section h3 {
+    color: var(--dm-text-color-2);
+}
+
+body.dark-mode .emergency-contact-section label {
+    color: var(--dm-text-color-1);
+}
+
+body.dark-mode .emergency-contact-section input[type="text"],
+body.dark-mode .emergency-contact-section input[type="email"],
+body.dark-mode .emergency-contact-section input[type="tel"] {
+    background-color: var(--dm-card-bg);
+    border-color: var(--dm-border-color);
+    color: var(--dm-text-color-1);
+}
+
+body.dark-mode .emergency-contact-section input[type="text"]:focus,
+body.dark-mode .emergency-contact-section input[type="email"]:focus,
+body.dark-mode .emergency-contact-section input[type="tel"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Download button styling */
+#download-files-btn {
+    background-color: #28a745 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 8px 16px !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    display: none !important;
+}
+
+#download-files-btn:hover {
+    background-color: #218838 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
+}
+
+#download-files-btn:active {
+    transform: translateY(0) !important;
+}
+
+/* Existing files display styling */
+#existing-files-display h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#existing-files-display h4 {
+    color: #555;
+    margin: 15px 0 8px 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#existing-files-display > div > div {
+    margin: 5px 0;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #f9f9f9;
+    font-size: 13px;
+}
+
+#existing-files-display > div > div:hover {
+    background: #f0f0f0;
+    border-color: #ccc;
+}
+
+/* Dark mode for existing files */
+body.dark-mode #existing-files-display h3,
+body.dark-mode #existing-files-display h4 {
+    color: #e0e0e0;
+}
+
+body.dark-mode #existing-files-display > div > div {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #e0e0e0;
+}
+
+body.dark-mode #existing-files-display > div > div:hover {
+    background: #333;
+    border-color: #555;
+}
+
+/* Responsive design for fingerprint scanner */
+@media (max-width: 768px) {
+    #fingerprint-scanner-interface > div {
+        flex-direction: column;
+    }
+    
+    #fingerprint-scanner {
+        max-width: 100%;
+        height: 250px;
+    }
+}
+
+/* Custom Confirmation Modal Styles */
+#confirmation-modal {
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    animation: fadeIn 0.3s ease-out;
+}
+
+#confirmation-modal .modal-content {
+    position: relative;
+    background-color: #fff;
+    margin: 10% auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease-out;
+    border: 1px solid #e0e0e0;
+}
+
+#confirmation-modal .modal-content h3 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 600;
+}
+
+#confirmation-modal button {
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#confirmation-modal button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#confirmation-modal button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#confirmation-cancel:hover {
+    background: #5a6268 !important;
+}
+
+#confirmation-delete:hover {
+    background: #c82333 !important;
+}
+
+#confirmation-file-info {
+    transition: all 0.2s ease-in-out;
+}
+
+#confirmation-file-info:hover {
+    background: #e9ecef !important;
+    transform: translateX(2px);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+    #confirmation-modal .modal-content {
+        margin: 20% auto;
+        max-width: 90% !important;
+    }
+    
+    #confirmation-modal .modal-content h3 {
+        font-size: 18px;
+    }
+    
+    #confirmation-modal .modal-content p {
+        font-size: 14px;
+    }
+    
+    #confirmation-modal button {
+        padding: 10px 20px !important;
+        font-size: 13px !important;
+    }
+}
+
+/* Loading Modal Styles */
+#loading-modal {
+    position: fixed;
+    z-index: 10001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease-out;
+}
+
+#loading-modal .modal-content {
+    position: relative;
+    background-color: #fff;
+    margin: 20% auto;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    animation: slideIn 0.3s ease-out;
+    border: 1px solid #e0e0e0;
+}
+
+#loading-modal h3 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 600;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes progress {
+    0% {
+        width: 0%;
+        transform: translateX(-100%);
+    }
+    50% {
+        width: 100%;
+        transform: translateX(0%);
+    }
+    100% {
+        width: 100%;
+        transform: translateX(100%);
+    }
+}
+
+/* Success Modal Styles */
+#success-modal {
+    position: fixed;
+    z-index: 10002;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    animation: fadeIn 0.3s ease-out;
+}
+
+#success-modal .modal-content {
+    position: relative;
+    background-color: #fff;
+    margin: 15% auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease-out;
+    border: 1px solid #e0e0e0;
+}
+
+#success-modal h3 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 600;
+}
+
+#success-modal button {
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#success-modal button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background: #218838 !important;
+}
+
+#success-modal button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Responsive design for loading and success modals */
+@media (max-width: 768px) {
+    #loading-modal .modal-content,
+    #success-modal .modal-content {
+        margin: 25% auto;
+        max-width: 90% !important;
+    }
+    
+    #loading-modal h3,
+    #success-modal h3 {
+        font-size: 16px;
+    }
+    
+    #loading-modal p,
+    #success-modal p {
+        font-size: 13px;
+    }
+    
+    #loading-modal button,
+    #success-modal button {
+        padding: 10px 20px !important;
+        font-size: 13px !important;
+    }
+}

@@ -1,0 +1,108 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    color: #222;
+    transition: background 0.3s, color 0.3s;
+}
+
+.settings-container {
+    max-width: 400px;
+    margin: 60px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    padding: 40px 50px;
+}
+
+.settings-container h1 {
+    text-align: center;
+    margin-bottom: 32px;
+    color: #2c3e50;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding: 16px 0;
+}
+
+.setting-item label {
+    font-size: 1.1rem;
+    color: #34495e;
+}
+
+.setting-item input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+}
+
+.setting-item select {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+.save-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: background 0.2s;
+}
+.save-btn:hover {
+    background: linear-gradient(90deg, #764ba2 0%, #667eea 100%);
+}
+
+    .back-btn {
+        margin-bottom: 20px;
+        padding: 8px 18px;
+        background: linear-gradient(90deg, #23283a 0%, #667eea 100%);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: background 0.2s;
+        display: block;
+    }
+
+    body.dark-mode .back-btn {
+        background: linear-gradient(90deg, #23283a 0%, #667eea 100%);
+        color: var(--dm-text-color-1) !important;
+    }
+
+#settings-message.success {
+    color: #27ae60;
+    text-align: center;
+    margin-top: 18px;
+    font-weight: 500;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background: #181c24;
+    color: #f4f6f8;
+}
+body.dark-mode .settings-container {
+    background: #23283a;
+    color: #f4f6f8;
+}
+body.dark-mode .setting-item label {
+    color: #e0e6f6;
+}
+body.dark-mode .save-btn {
+    background: linear-gradient(90deg, #23283a 0%, #667eea 100%);
+}
+body.dark-mode .save-btn:hover {
+    background: linear-gradient(90deg, #667eea 0%, #23283a 100%);
+}

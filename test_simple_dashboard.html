@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Dashboard Test</title>
+    <link rel="stylesheet" href="Assets/css/ActivityLog.css">
+    <script src="https://kit.fontawesome.com/aa6d55bc68.js" crossorigin="anonymous"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .debug { background: #f8f9fa; padding: 10px; margin: 10px 0; border-radius: 5px; font-family: monospace; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Simple Dashboard Test</h1>
+        
+        <div class="debug" id="debug-info">
+            <h4>Debug Console:</h4>
+            <div id="debug-content">Loading...</div>
+        </div>
+
+        <!-- Recent Activities Section (exact copy from dashboard) -->
+        <div class="recent-activities-section">
+            <div class="recent-activities-header">
+                <h3>Recent Activities</h3>
+                <a href="ActivityLog/activity_log.php" class="view-all-activities">View All Activities</a>
+            </div>
+            <div id="recentActivitiesList" class="recent-activities-list">
+                <div style="text-align: center; padding: 20px; color: #7f8c8d;">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 10px;"></i>
+                    <p>Loading recent activities...</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button onclick="testDirectLoad()" style="padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 10px;">
+                Test Direct Load
+            </button>
+            <button onclick="testWithPath()" style="padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Test with Dashboard Path
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Override console.log to show in our debug div
+        const originalLog = console.log;
+        const originalError = console.error;
+        const debugDiv = document.getElementById('debug-content');
+        
+        function addToConsole(message, type = 'log') {
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'error' ? '#f00' : type === 'warn' ? '#ff0' : '#0f0';
+            debugDiv.innerHTML += `<div style="color: ${color}">[${timestamp}] ${type.toUpperCase()}: ${message}</div>`;
+            debugDiv.scrollTop = debugDiv.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole(args.join(' '), 'log');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole(args.join(' '), 'error');
+        };
+
+        async function testDirectLoad() {
+            console.log('Testing direct API load...');
+            const container = document.getElementById('recentActivitiesList');
+            
+            try {
+                const response = await fetch('ActivityLog/api.php?action=get_recent_activities&limit=5');
+                console.log('Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('Response data:', JSON.stringify(data, null, 2));
+                
+                if (data.success && data.data.length > 0) {
+                    container.innerHTML = data.data.map(activity => `
+                        <div class="recent-activity-item">
+                            <img src="${activity.admin_photo || 'Assets/images/admin-colored.png'}" 
+                                 alt="Admin Photo" class="recent-activity-avatar" 
+                                 onerror="this.src='Assets/images/admin-colored.png'">
+                            <div class="recent-activity-content">
+                                <div class="recent-activity-description">${activity.description}</div>
+                                <div class="recent-activity-meta">
+                                    <span class="recent-activity-admin">${activity.admin_full_name}</span>
+                                    <span class="recent-activity-rank">${activity.admin_rank}</span>
+                                    <span class="recent-activity-time">
+                                        <i class="fa-solid fa-clock"></i>
+                                        ${activity.time_ago}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                    console.log('Activities displayed successfully!');
+                } else {
+                    container.innerHTML = '<div style="text-align: center; padding: 20px; color: #7f8c8d;">No activities found</div>';
+                }
+            } catch (error) {
+                console.error('Error:', error.message);
+                container.innerHTML = `<div style="text-align: center; padding: 20px; color: #e74c3c;">Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testWithPath() {
+            console.log('Testing with dashboard path...');
+            const container = document.getElementById('recentActivitiesList');
+            
+            try {
+                const response = await fetch('../ActivityLog/api.php?action=get_recent_activities&limit=5');
+                console.log('Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('Response data:', JSON.stringify(data, null, 2));
+                
+                if (data.success && data.data.length > 0) {
+                    container.innerHTML = data.data.map(activity => `
+                        <div class="recent-activity-item">
+                            <img src="${activity.admin_photo || '../Assets/images/admin-colored.png'}" 
+                                 alt="Admin Photo" class="recent-activity-avatar" 
+                                 onerror="this.src='../Assets/images/admin-colored.png'">
+                            <div class="recent-activity-content">
+                                <div class="recent-activity-description">${activity.description}</div>
+                                <div class="recent-activity-meta">
+                                    <span class="recent-activity-admin">${activity.admin_full_name}</span>
+                                    <span class="recent-activity-rank">${activity.admin_rank}</span>
+                                    <span class="recent-activity-time">
+                                        <i class="fa-solid fa-clock"></i>
+                                        ${activity.time_ago}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                    console.log('Activities displayed successfully with dashboard path!');
+                } else {
+                    container.innerHTML = '<div style="text-align: center; padding: 20px; color: #7f8c8d;">No activities found</div>';
+                }
+            } catch (error) {
+                console.error('Error with dashboard path:', error.message);
+                container.innerHTML = `<div style="text-align: center; padding: 20px; color: #e74c3c;">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Test on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded, testing direct load...');
+            testDirectLoad();
+        });
+    </script>
+</body>
+</html>

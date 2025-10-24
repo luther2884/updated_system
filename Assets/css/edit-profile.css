@@ -1,0 +1,58 @@
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 0;
+        }
+        .profile-page {
+            max-width: 500px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .prof-title h1 {
+            text-align: center;
+            color: #0074cc;
+            margin-bottom: 20px;
+        }
+        .prof-bg-img {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-container .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 0.6rem;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 0.8rem;
+            background: #0074cc;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005fa3;
+        }
+        .message {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        .success { color: green; }
+        .error { color: red; }
